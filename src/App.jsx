@@ -1,6 +1,7 @@
 import './App.css'
 import ChampionSlot from './components/ChampionSlot'
 import { useState, useEffect } from 'react'
+import championTraits from './data/championTraits'
 
 function App() {
   const [champions, setChampions] = useState([])
@@ -60,13 +61,36 @@ const selectedEnemyPicks = enemyPicks.filter(
   (name) => name !== ""
 )
 
-console.log("Stored champions:", champions)
-console.log("Inspected champion:", inspectedChampion)
-console.log("Inspected champion data:", inspectedChampionData)
-console.log("Ally Team:", allyTeam)
-console.log("Enemy Team:", enemyTeam)
-console.log("Selected allies:", selectedAllyPicks)
-console.log("Selected enemies:", selectedEnemyPicks)
+const selectedAllyData = selectedAllyPicks.map(
+  (name) => champions.find(
+    (champion) => champion.name === name
+  )
+)
+
+const selectedEnemyData = selectedEnemyPicks.map(
+  (name) => champions.find(
+    (champion) => champion.name === name
+  )
+)
+
+const inspectedChampionTraits = championTraits[inspectedChampion]
+
+const selectedAllyTraits = selectedAllyPicks.map(
+  (championName) => championTraits[championName]
+)
+
+const knownAllyTraits = selectedAllyTraits.filter(
+  (traits) => traits !== undefined
+)
+
+const allyHasFrontline = knownAllyTraits.some(
+  (champion) => champion.frontline === true
+)
+
+const allyHasCompleteData = selectedAllyPicks.length === knownAllyTraits.length
+
+// console log area //
+
 
   return (
     <main className="draft-layout">
@@ -120,12 +144,19 @@ console.log("Selected enemies:", selectedEnemyPicks)
       <section className="bottom-panel">
         <div className="team-strengths">
           <h3>Team Strengths</h3>
+          {allyHasFrontline && <p>Strong Frontline</p>}
         </div>
         <div className="team-weaknesses">
           <h3>Team Weaknesses</h3>
+          {selectedAllyPicks.length > 0 && allyHasCompleteData && !allyHasFrontline && (
+            <p>Weak Front Line</p>
+      )}
         </div>
         <div className="team-strategy">
           <h3>Team Strategy</h3>
+          {!allyHasCompleteData && (
+            <p>Some selected champions have not been analyzed yet.</p>
+          )}
         </div>
       </section>
 
