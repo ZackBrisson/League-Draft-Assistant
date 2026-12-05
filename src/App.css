@@ -63,3 +63,135 @@ h1 {
 .team-strategy {
   grid-column: 1 / span 2;
 }
+
+/* Main heading */
+
+h1 {
+    color: var(--silver);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(0, 210, 190, 0.2);
+}
+
+h2 {
+    color: var(--accent);
+}
+
+h3 {
+    color: var(--silver);
+}
+
+h4 {
+    color: var(--text-secondary);
+}
+
+/* Main panels */
+
+.left-panel,
+.right-panel,
+.bottom-panel {
+    background: linear-gradient(
+        145deg,
+        var(--panel),
+        var(--background)
+    );
+    border: 3px solid var(--silver);
+    box-shadow: 0 0 15px rgba(192, 199, 206, 0.08);
+}
+
+/* Inner panels */
+
+.champion-bio,
+.champion-strengths,
+.champion-weaknesses,
+.champion-recommendations,
+.draft-board,
+.team-strengths,
+.team-weaknesses,
+.team-strategy {
+    background-color: var(--card);
+    border: 1px solid var(--silver);
+}
+
+/* Champion portraits */
+
+.champion-portrait {
+    background-color: var(--panel);
+    border: 2px solid var(--silver);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.champion-portrait:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(0, 210, 190, 0.3);
+}
+
+.champion-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Champion dropdowns */
+
+.champion-slot select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    background-color: var(--panel);
+    color: var(--text-primary);
+    border: 1px solid var(--silver);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.champion-slot select:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+/* Champion tags */
+
+.champion-bio span {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 4px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    color: var(--accent);
+    background-color: rgba(0, 210, 190, 0.08);
+}
+
+/* Analysis colours */
+
+.team-strengths h3,
+.champion-strengths h3 {
+    color: var(--accent);
+}
+
+.team-weaknesses h3,
+.champion-weaknesses h3 {
+    color: var(--danger);
+}
+
+.team-strengths p {
+    color: var(--accent);
+}
+
+.team-weaknesses p {
+    color: var(--danger);
+}
+
+.team-strategy p {
+    color: var(--text-secondary);
+}
+
+/* Ally and enemy headings */
+
+.ally-champions h4 {
+    color: var(--accent);
+}
+
+.enemy-champions h4 {
+    color: var(--danger);
+}

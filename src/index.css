@@ -1,3 +1,29 @@
 * {
   box-sizing: border-box;
 }
+
+:root {
+    --background: #05080D;
+    --panel: #0C111A;
+    --card: #141E2B;
+    --silver: #C0C7CE;
+    --accent: #00D2BE;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --danger: #F87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: Arial, sans-serif;
+}
+
+button, select, input {
+    font: inherit;
+}
