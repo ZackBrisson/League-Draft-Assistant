@@ -6,6 +6,7 @@ function ChampionSlot({ role, champions, onSelect, onTeamUpdate}) {
 )
  return (
   <div className="champion-slot">
+    <span className="role-label">{role}</span>
     <div className="champion-portrait">
       {championData ? (
         <img

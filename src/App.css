@@ -195,3 +195,248 @@ h4 {
 .enemy-champions h4 {
     color: var(--danger);
 }
+/* champion recommendations */
+
+.recommendation-card {
+    background-color: var(--background);
+    border: 1px solid #C8AA6E;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.recommendation-card h4 {
+    color: #C8AA6E;
+    margin: 0 0 8px;
+}
+
+.recommendation-card p {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.recommendation-card ul {
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.recommendation-card li {
+    margin-bottom: 4px;
+}
+
+/* Overall layout */
+
+.draft-layout {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 16px;
+    align-items: start;
+}
+
+.draft-layout h1 {
+    margin: 10px 0 20px;
+}
+
+.left-panel,
+.right-panel,
+.bottom-panel {
+    padding: 16px;
+}
+
+.left-panel,
+.right-panel {
+    min-width: 0;
+}
+
+/* Inner panels */
+
+.champion-bio,
+.champion-strengths,
+.champion-weaknesses,
+.champion-recommendations,
+.draft-board {
+    margin: 12px 0;
+    padding: 14px;
+}
+
+h2, h3, h4 {
+    margin-top: 0;
+}
+
+/* Champion portraits */
+
+.champion-portrait {
+    width: 100%;
+    max-width: 150px;
+    margin: 0 auto;
+}
+
+.champion-slot {
+    min-width: 0;
+}
+
+/* Recommendation dropdown */
+
+.champion-recommendations select {
+    width: 100%;
+    background-color: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--silver);
+    border-radius: 6px;
+    padding: 10px;
+}
+
+/* Champion analysis */
+
+.champion-strengths p {
+    color: var(--accent);
+    margin: 8px 0;
+}
+
+.champion-weaknesses p {
+    color: var(--danger);
+    margin: 8px 0;
+}
+
+/* Compact team analysis */
+
+.team-strengths p,
+.team-weaknesses p {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 6px;
+}
+
+.team-strengths p {
+    background-color: rgba(0, 210, 190, 0.08);
+    border: 1px solid var(--accent);
+}
+
+.team-weaknesses p {
+    background-color: rgba(248, 113, 113, 0.08);
+    border: 1px solid var(--danger);
+}
+
+/* Strategy section */
+
+.recommended-strategies,
+.enemy-threats {
+    text-align: left;
+    padding: 12px;
+    margin-top: 12px;
+    background-color: var(--background);
+    border-radius: 8px;
+}
+
+.recommended-strategies h4 {
+    color: var(--accent);
+}
+
+.enemy-threats h4 {
+    color: var(--danger);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .draft-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .draft-layout h1,
+    .bottom-panel {
+        grid-column: 1;
+    }
+
+    .right-panel {
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .draft-layout {
+        padding: 10px;
+    }
+
+    .champion-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .team-strategy {
+        grid-column: 1;
+    }
+}
+
+.role-label {
+    display: block;
+    text-align: center;
+    color: var(--silver);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+/* Champion Bio */
+
+.champion-details {
+    border-top: 1px solid var(--silver);
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+.champion-details p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.champion-details strong {
+    color: var(--silver);
+}
+
+
+.recommendation-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recommendation-header img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border: 2px solid #C8AA6E;
+    border-radius: 8px;
+}
+
+.recommendation-header h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.recommendation-card {
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.recommendation-card:hover {
+    border-color: var(--accent);
+    background-color: var(--card);
+}
+
+.draft-layout p.empty-state {
+    display: block;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: normal;
+    padding: 8px;
+}
